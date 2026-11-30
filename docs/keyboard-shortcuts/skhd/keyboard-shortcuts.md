@@ -4,7 +4,7 @@ Window and space bindings follow a modifier grammar (HJKL = left/down/up/right):
 
 | Layer | Meaning                                                       |
 | ----- | ------------------------------------------------------------- |
-| ⌥     | focus window (HJKL)                                           |
+| ⌥     | focus window (HJKL), switch to numbered desktop (1–9)         |
 | ⇧⌥    | resize window (HJKL)                                          |
 | ⌃⌥    | move window — swap in place (HJKL), send to space (C, V, 1–9) |
 | ⌘⌥    | _reserved for Ghostty splits — never bind in `skhdrc`_        |
@@ -19,6 +19,10 @@ Window and space bindings follow a modifier grammar (HJKL = left/down/up/right):
 | ⌥J       | `yabai -m window --focus south` |
 | ⌥K       | `yabai -m window --focus north` |
 | ⌥L       | `yabai -m window --focus east`  |
+
+## Focus Numbered Desktops
+
+skhd forwards ⌥1–9 to Mission Control to switch desktops. If the requested desktop is already visible on another display, the focus helper moves keyboard focus to that display.
 
 ## Move Window (Swap in Place)
 

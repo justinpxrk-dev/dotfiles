@@ -1,5 +1,5 @@
 # Modifier grammar (hjkl = left/down/up/right):
-#   alt          focus window (hjkl)
+#   alt          focus window (hjkl), switch to numbered desktop (1-9)
 #   alt + shift  resize window (hjkl)
 #   ctrl + alt   move window — swap in place (hjkl), send to space (c, v, 1-9)
 #   cmd + alt    intentionally unbound — falls through to Ghostty splits
@@ -10,6 +10,18 @@ alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
 alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
+
+# Forward the shortcut so Mission Control can switch hidden desktops. The helper
+# handles keyboard focus when the desktop is already visible on another display.
+alt - 1 -> : ~/.scripts/yabai/focus-desktop-display.sh 1
+alt - 2 -> : ~/.scripts/yabai/focus-desktop-display.sh 2
+alt - 3 -> : ~/.scripts/yabai/focus-desktop-display.sh 3
+alt - 4 -> : ~/.scripts/yabai/focus-desktop-display.sh 4
+alt - 5 -> : ~/.scripts/yabai/focus-desktop-display.sh 5
+alt - 6 -> : ~/.scripts/yabai/focus-desktop-display.sh 6
+alt - 7 -> : ~/.scripts/yabai/focus-desktop-display.sh 7
+alt - 8 -> : ~/.scripts/yabai/focus-desktop-display.sh 8
+alt - 9 -> : ~/.scripts/yabai/focus-desktop-display.sh 9
 
 # Move window — swap in place
 ctrl + alt - h : yabai -m window --swap west

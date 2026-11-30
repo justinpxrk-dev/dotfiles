@@ -154,6 +154,14 @@ Padding errors are logged while the remaining spaces are attempted. The script e
 ~/.scripts/yabai/apply-display-config.sh
 ```
 
+## `yabai/focus-desktop-display.sh`
+
+skhd passes the digit from ⌥1–9 to this helper. It queries yabai once and focuses the requested desktop's display only when that desktop is visible and lacks focus. A hidden, missing, or already-focused desktop requires no action.
+
+```sh
+~/.scripts/yabai/focus-desktop-display.sh <1-9>
+```
+
 ## `sketchybar/trigger-bars.sh`
 
 Fans a sketchybar `--trigger` out to **both** instances — the default top bar and the `sketchybar-external` bar (`git.felix.sketchybar-external`). Yabai's app, window, space, and display signals call it with `spaces_change`. A bare `sketchybar --trigger` only reaches the default instance, so the external one is selected explicitly via `exec -a sketchybar-external`. Both deliveries are best-effort (stderr suppressed), so a missing daemon does not prevent reaching the other bar. The script requires exactly one nonempty event name.
