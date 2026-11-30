@@ -12,6 +12,28 @@ When adding a third-party dependency, use its fully qualified name and `trusted:
 
 After a trust-related failure, inspect `brew trust` and `brew untrust`, then run `brew bundle install --global` to restore the declared formula trust. Existing whole-tap trust is retained by an install; cleanup with this Brewfile narrows it to the declared formulae.
 
+## dark-notify universal binary signing and macOS permissions
+
+The installed `dark-notify` 0.1.3 release binary had an unsigned Intel slice and a linker-signed Apple Silicon slice. On macOS 27.2.1, adding it to App Management generated a detached code requirement that failed validation against the embedded signature. Removing and re-adding the permission reproduced the mismatch. Appearance switches then triggered blocked-app-modification notifications and disabled permission toggles. The same signature mismatch affected Accessibility, labeled Device Control and Data Access in macOS 27.2.1.
+
+Signing both architectures repaired the mismatch. The repair persists across restarts, but a Homebrew reinstall, an update that ships the same signing defect, or a fresh installation can restore the problem. The current tap formula installs the prebuilt binary without a signing step.
+
+If the problem recurs, check all architectures before repairing the signature. An unsigned slice makes this verification fail.
+
+```sh
+codesign --verify --all-architectures --verbose=2 /opt/homebrew/bin/dark-notify
+```
+
+Repair and verify the installed binary, then restart its LaunchAgent.
+
+```sh
+codesign --force --sign - --identifier dark-notify /opt/homebrew/bin/dark-notify
+codesign --verify --all-architectures --verbose=2 /opt/homebrew/bin/dark-notify
+launchctl kickstart -k "gui/$(id -u)/me.justinpxrk.dark-notify"
+```
+
+In System Settings > Privacy & Security, remove the existing `dark-notify` entries from App Management and Device Control and Data Access, then add the signed executable again and enable both permissions. Use `realpath /opt/homebrew/bin/dark-notify` to locate the current Cellar executable for the file picker. Switch between light and dark appearance and confirm the toggles stay enabled. On macOS versions that label the latter permission Accessibility, use that pane.
+
 ## Lua version coupling (sketchybar + LuaRocks)
 
 The Catppuccin palette reaches sketchybar as a LuaRocks rock loaded by SbarLua's embedded Lua. That ties the bar to a single Lua `major.minor`, which appears in three places that must all agree:
