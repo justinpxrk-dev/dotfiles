@@ -1,7 +1,8 @@
 {
   "auto_install_extensions": {
     "catppuccin": true,
-    "catppuccin-icons": true
+    "catppuccin-icons": true,
+    "typst": true
   },
   "icon_theme": {
     "dark": "Catppuccin Mocha",
